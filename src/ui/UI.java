@@ -211,7 +211,7 @@ public class UI extends JFrame implements KeyListener {
                     }
 
                     try {
-                        game_img = MultiplyImages(gameTemplateImage, game_img, 1);
+                        game_img = MultiplyImages(gameTemplateImage.getScaledInstance((int) ((float) (getWidth() * layout.PageSize.width)/(100 * layout.PageColumns)), (int) ((float) (getHeight() * layout.PageSize.height)/(100 * layout.PageRows)), 0), game_img, 1);
                     } catch (ExecutionException | InterruptedException e) {
                         game_img = gameTemplateImage;
                     }
@@ -271,7 +271,7 @@ public class UI extends JFrame implements KeyListener {
                 }
 
                 try {
-                    game_img = MultiplyImages(gameTemplateImage, game_img, 4);
+                    game_img = MultiplyImages(gameTemplateImage.getScaledInstance((int) ((float) (getWidth() * layout.PageSize.width)/100), (int) ((float) (getHeight() * layout.PageSize.height)/100), 0), game_img, 4);
                 } catch (ExecutionException | InterruptedException e) {
                     game_img = gameTemplateImage;
                 }
@@ -319,7 +319,7 @@ public class UI extends JFrame implements KeyListener {
         img1.createGraphics().drawImage(image1, 0, 0, null);
 
         BufferedImage img2 = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-        img2.createGraphics().drawImage(image2.getScaledInstance(width, height, Image.SCALE_SMOOTH), 0, 0, null);
+        img2.createGraphics().drawImage(image2.getScaledInstance(width, height, Image.SCALE_AREA_AVERAGING), 0, 0, null);
 
         BufferedImage result = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
 
