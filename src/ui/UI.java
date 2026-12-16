@@ -1,8 +1,5 @@
 package ui;
 
-import com.sun.jna.platform.win32.User32;
-import com.sun.jna.platform.win32.WinDef;
-import com.sun.jna.platform.win32.WinUser;
 import util.Reference;
 import database.Database;
 
@@ -428,24 +425,6 @@ public class UI extends JFrame implements KeyListener {
                     try {
                         Process process = new ProcessBuilder(games.get(selectedGameIndex).path().getAbsolutePath())
                                 .directory(games.get(selectedGameIndex).path().getParentFile()).start();
-
-                        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
-
-                        while (System.nanoTime() < deadline && process.isAlive()) {
-                            WinDef.HWND window = Reference.FindWindow(process.pid());
-
-                            if (window != null) {
-                                User32.INSTANCE.ShowWindow(window, WinUser.SW_RESTORE);
-
-                                User32.INSTANCE.BringWindowToTop(window);
-
-                                User32.INSTANCE.SetFocus(window);
-
-                                if (User32.INSTANCE.SetForegroundWindow(window)) break;
-                            }
-
-                            Thread.sleep(250);
-                        }
 
                         process.waitFor();
 
